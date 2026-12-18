@@ -42,11 +42,14 @@ if (!Array.isArray(posts) || posts.length < 1 || posts.length > 4) {
 
 const handles = new Set<string>();
 const ids = new Set<string>();
+const seen = new Set<string>();
 for (const post of posts) {
   if (typeof post !== 'string') fail('every entry in "posts" must be a string address');
   const match = POST_URL.exec(post);
   if (!match) fail(`not an X post address: ${post}`);
   handles.add(match[1].toLowerCase());
+  if (seen.has(post)) fail(`duplicate post address: ${post}`);
+  seen.add(post);
   if (ids.has(match[2])) fail(`duplicate post id: ${match[2]}`);
   ids.add(match[2]);
 }
